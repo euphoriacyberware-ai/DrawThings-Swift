@@ -60,7 +60,18 @@ let package = Package(
             name: "DrawThingsClient",
             dependencies: [
                 .product(name: "GRPCCore", package: "grpc-swift-2"),
-                .product(name: "GRPCNIOTransportHTTP2TransportServices", package: "grpc-swift-nio-transport"),
+                // Network.framework does TLS on Apple platforms; elsewhere the Posix transport
+                // brings its own (BoringSSL, through swift-nio-ssl).
+                .product(
+                    name: "GRPCNIOTransportHTTP2TransportServices",
+                    package: "grpc-swift-nio-transport",
+                    condition: .when(platforms: [.macOS, .macCatalyst, .iOS, .tvOS, .watchOS, .visionOS])
+                ),
+                .product(
+                    name: "GRPCNIOTransportHTTP2Posix",
+                    package: "grpc-swift-nio-transport",
+                    condition: .when(platforms: [.linux, .android, .windows, .openbsd])
+                ),
                 .product(name: "GRPCProtobuf", package: "grpc-swift-protobuf"),
                 .product(name: "SwiftProtobuf", package: "swift-protobuf"),
                 .product(name: "FlatBuffers", package: "flatbuffers"),

@@ -8,8 +8,9 @@ All notable changes to DrawThings-Swift (formerly DT-gRPC-Swift-Client) are docu
 ### Changed
 - `DrawThingsService` connects through grpc-swift's Network.framework transport
   (`HTTP2ClientTransport.TransportServices`), so TLS uses Apple's Security framework instead of
-  BoringSSL. `DrawThingsClient` no longer depends on swift-nio-ssl, swift-certificates or
-  swift-crypto, which cuts an app's clean build roughly in half.
+  BoringSSL. On Apple platforms `DrawThingsClient` no longer depends on swift-nio-ssl,
+  swift-certificates or swift-crypto, which cuts an app's clean build roughly in half. Other
+  platforms keep the Posix transport.
 
 ## 2.3.0 — 2026-10-09
 

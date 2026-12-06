@@ -14,7 +14,11 @@ import CryptoKit
 import FlatBuffers
 import Foundation
 import GRPCCore
+#if canImport(Network)
 import GRPCNIOTransportHTTP2TransportServices
+#else
+import GRPCNIOTransportHTTP2Posix
+#endif
 import SwiftProtobuf
 
 /// A connection to a Draw Things gRPC server.
@@ -27,7 +31,12 @@ public actor DrawThingsService {
     /// Resolves the model specifications sent with each request.
     public nonisolated let modelSpecs: ModelSpecStore
 
+    #if canImport(Network)
+    /// Network.framework, which does TLS with the system's Security framework.
     private typealias Transport = HTTP2ClientTransport.TransportServices
+    #else
+    private typealias Transport = HTTP2ClientTransport.Posix
+    #endif
 
     /// The live gRPC client, created on first use (see ``connection()``).
     private struct Connection {
