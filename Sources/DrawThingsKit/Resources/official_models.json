@@ -354,17 +354,6 @@
       "clip_encoder": "long_clip_vit_l14_f16.ckpt"
     },
     {
-      "name": "Ideogram 4.6 [dev]",
-      "file": "ideogram_4.6_dev_f16.ckpt",
-      "version": "ideogram4_6",
-      "prefix": "",
-      "modifier": "kontext",
-      "note": "[Ideogram 4.6 [dev]](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev) is a 9.3 billion parameter model for precise image editing and text-to-image generation. Put the image to edit on the canvas and add more reference images in the moodboard, the prompt refers to them as image 1, image 2 and so on. Use 12 sampling steps with Text Guidance 1. It is released under the Ideogram 4.6 Non-Commercial license.",
-      "default_scale": 16,
-      "autoencoder": "flux_2_vae_f16.ckpt",
-      "text_encoder": "qwen_3_vl_8b_instruct_q8p.ckpt"
-    },
-    {
       "name": "Instruct Pix2Pix",
       "file": "instruct_pix2pix_22000_f16.ckpt",
       "version": "v1",
